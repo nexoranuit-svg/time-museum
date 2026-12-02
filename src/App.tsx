@@ -7,12 +7,13 @@ import { STRINGS } from './i18n/strings';
 import { Welcome } from './ui/Welcome';
 import { TopBar, HallChip, Prompt, Joystick, TunnelHud } from './ui/Hud';
 import { InfoCard } from './ui/InfoCard';
-import { Catalogue, HelpModal, ShareModal } from './ui/Modals';
+import { Catalogue, HelpModal, ShareModal, NotFound } from './ui/Modals';
+import { BRANDAK } from './brandak';
 import { About } from './ui/About';
 import { Onboarding } from './ui/Onboarding';
 import { Passport } from './ui/Passport';
 
-type Overlay = null | 'about' | 'help' | 'catalogue' | 'onboarding' | 'passport';
+type Overlay = null | 'about' | 'help' | 'catalogue' | 'onboarding' | 'passport' | 'notfound';
 
 const store = {
   get<T>(k: string, d: T): T {
@@ -39,6 +40,7 @@ function parseHash() {
   const h = location.hash.replace(/^#\/?/, '').split('/');
   if (h[0] === 'about') return { about: true } as const;
   if ((h[0] === 'past' || h[0] === 'future') && h[1] && exhibitById(h[1])) return { world: h[0] as WorldId, id: h[1] };
+  if ((h[0] === 'past' || h[0] === 'future') && h[1]) return { world: h[0] as WorldId, missing: true } as const;
   if (h[0] === 'past' || h[0] === 'future') return { world: h[0] as WorldId };
   return {};
 }
@@ -72,6 +74,13 @@ export default function App() {
   const [visited, setVisited] = useState<string[]>(() => store.get('visited', []));
   const [noWebgl] = useState(!hasWebGL);
   const [wide, setWide] = useState(() => window.innerWidth >= 900);
+  const [online, setOnline] = useState(() => navigator.onLine);
+  useEffect(() => {
+    const on = () => setOnline(true), off = () => setOnline(false);
+    window.addEventListener('online', on);
+    window.addEventListener('offline', off);
+    return () => { window.removeEventListener('online', on); window.removeEventListener('offline', off); };
+  }, []);
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const engineRef = useRef<Engine | null>(null);
   const deepLink = useRef(parseHash());
@@ -173,6 +182,7 @@ export default function App() {
     setEntered(true);
     const dl = deepLink.current;
     if ('about' in dl) setOverlay('about');
+    else if ('missing' in dl) setOverlay('notfound');
     else if (!store.get('helpSeen', false)) setOverlay('onboarding');
     if (e && 'world' in dl && dl.world) {
       if (dl.world !== 'past') await e.teleport(dl.world);
@@ -309,6 +319,10 @@ export default function App() {
           </div>
         )}
         {overlay === 'help' && <HelpModal onClose={closeOverlay} touch={isTouch} />}
+        {overlay === 'notfound' && <NotFound onClose={closeOverlay} onCatalogue={() => setOverlay('catalogue')} />}
+        {!online && (
+          <div className="offline-banner" role="status"><img src={BRANDAK.offline} alt="" width={40} height={40} /> {t.offline}</div>
+        )}
         {overlay === 'onboarding' && <Onboarding onDone={closeOverlay} touch={isTouch} />}
         {overlay === 'passport' && <Passport visited={visited} onClose={closeOverlay} onPick={(id) => (noWebgl ? (setOverlay(null), setSelected(id)) : openExhibit(id))} />}
         {overlay === 'about' && <About onClose={noWebgl ? () => setOverlay('catalogue') : closeOverlay} />}

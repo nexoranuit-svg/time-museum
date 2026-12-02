@@ -2,17 +2,9 @@ import { EXHIBITS } from '../content';
 import { TEAM, TEAM_NAME } from '../content/team';
 import { useLang, useT } from '../i18n/useT';
 import { Icon } from './Icon';
+import { BRANDAK, BRANDAK_USED } from '../brandak';
 
 const BASE = import.meta.env.BASE_URL;
-
-const BRANDAK_ASSETS = [
-  { icon: 'portal', file: 'welcome.svg', en: 'Welcome screen', fr: "Écran d'accueil", ar: 'شاشة الترحيب' },
-  { icon: 'catalogue', file: 'icons.svg', en: 'Icon set (35 icons)', fr: "Jeu d'icônes (35)", ar: 'مجموعة الأيقونات (35)' },
-  { icon: 'help', file: 'illustrations/', en: 'Help-screen illustrations', fr: "Illustrations d'aide", ar: 'رسوم شاشات المساعدة' },
-  { icon: 'share', file: 'share-frame.svg', en: 'Share cards', fr: 'Cartes de partage', ar: 'بطاقات المشاركة' },
-  { icon: 'link', file: 'og-image.png', en: 'Link-preview image', fr: "Image d'aperçu des liens", ar: 'صورة معاينة الروابط' },
-  { icon: 'about', file: 'logo.svg', en: 'Emblem & favicon', fr: 'Emblème et favicon', ar: 'الشعار وأيقونة الموقع' },
-] as const;
 
 export function About({ onClose }: { onClose: () => void }) {
   const t = useT();
@@ -39,17 +31,30 @@ export function About({ onClose }: { onClose: () => void }) {
         </header>
 
         <section className="about-sec">
-          <h2><Icon name="eye" size={20} /> {t.aboutMission}</h2>
-          <p>{t.aboutMissionText}</p>
+          <div className="about-split">
+            <img src={BRANDAK.about.mission} alt="" width={180} height={180} loading="lazy" />
+            <div>
+              <h2><Icon name="eye" size={20} /> {t.aboutMission}</h2>
+              <p>{t.aboutMissionText}</p>
+            </div>
+          </div>
         </section>
 
         <section className="about-sec">
-          <h2><Icon name="computing" size={20} /> {t.aboutHow}</h2>
-          <ul className="about-list">{t.aboutHowItems.map((i) => <li key={i}>{i}</li>)}</ul>
+          <div className="about-split">
+            <img src={BRANDAK.about.how} alt="" width={180} height={180} loading="lazy" />
+            <div>
+              <h2><Icon name="computing" size={20} /> {t.aboutHow}</h2>
+              <ul className="about-list">{t.aboutHowItems.map((i) => <li key={i}>{i}</li>)}</ul>
+            </div>
+          </div>
         </section>
 
         <section className="about-sec">
-          <h2><Icon name="robot" size={20} /> {t.aboutTeam} — {TEAM_NAME}</h2>
+          <div className="about-team-head">
+            <img src={BRANDAK.about.team} alt="" width={120} height={120} loading="lazy" />
+            <h2><Icon name="robot" size={20} /> {t.aboutTeam} — {TEAM_NAME}</h2>
+          </div>
           <div className="team">
             {TEAM.map((m) => (
               <div className="member" key={m.name}>
@@ -64,16 +69,15 @@ export function About({ onClose }: { onClose: () => void }) {
         <section className="about-sec brandak">
           <h2><img src={`${BASE}brandak/logo.svg`} alt="" width={24} height={24} /> {t.aboutBrandak}</h2>
           <p>{t.aboutBrandakText}</p>
-          <div className="brandak-assets">
-            {BRANDAK_ASSETS.map((a) => (
-              <div className="asset" key={a.file}>
-                <Icon name={a.icon} size={22} />
-                <span>{a[lang]}</span>
-                <code dir="ltr">brandak/{a.file}</code>
-              </div>
+          <h3 className="bk-gallery-title">{t.brandakGallery} ({BRANDAK_USED.length})</h3>
+          <div className="bk-gallery">
+            {BRANDAK_USED.map((a) => (
+              <figure key={a.src}>
+                <img src={a.src} alt="" loading="lazy" />
+                <figcaption>{a[lang]}</figcaption>
+              </figure>
             ))}
           </div>
-          <img className="about-art" src={`${BASE}brandak/welcome.svg`} alt="" loading="lazy" />
         </section>
         <footer className="about-foot">© {new Date().getFullYear()} TIME MUSEUM · {TEAM_NAME} · Brandak Challenge</footer>
       </div>

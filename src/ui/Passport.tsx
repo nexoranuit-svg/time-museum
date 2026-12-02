@@ -26,9 +26,15 @@ async function renderPassport(name: string, visited: string[], lang: Lang) {
   const bg = g.createLinearGradient(0, 0, W, H);
   bg.addColorStop(0, '#24170d'); bg.addColorStop(0.55, '#120c08'); bg.addColorStop(1, '#071226');
   g.fillStyle = bg; g.fillRect(0, 0, W, H);
-  try { g.drawImage(await load(BRANDAK.passport), 0, 0, W, H); } catch { /* optional */ }
+  try {
+    const pat = await load(BRANDAK.pattern);
+    g.globalAlpha = 0.12;
+    for (let y = 0; y < H; y += 540) for (let x = 0; x < W; x += 540) g.drawImage(pat, x, y, 540, 540);
+    g.globalAlpha = 1;
+    g.drawImage(await load(BRANDAK.shareFrame), 0, 0, W, H);
+  } catch { /* optional */ }
   const rtl = lang === 'ar';
-  try { g.drawImage(await load(BRANDAK.logo), W / 2 - 60, 80, 120, 120); } catch { /* optional */ }
+  try { g.drawImage(await load(BRANDAK.appIcon), W / 2 - 60, 80, 120, 120); } catch { /* optional */ }
   g.textAlign = 'center';
   g.direction = rtl ? 'rtl' : 'ltr';
   g.fillStyle = '#f3d48c';
@@ -71,6 +77,7 @@ async function renderPassport(name: string, visited: string[], lang: Lang) {
   g.font = `700 34px ${f}, sans-serif`;
   g.fillText(`${n} / ${EXHIBITS.length}`, W / 2, 1335 - 120);
   drawQR(g, `${location.origin}${location.pathname}`, W - 70 - 110, H - 70 - 110, 110, '#1c1208', '#f3e7cf');
+  if (n > 0) try { g.drawImage(await load(n === EXHIBITS.length ? BRANDAK.trophy : BRANDAK.badgeFirst), 70, H - 70 - 130, 130, 130); } catch { /* optional */ }
   return c.toDataURL('image/png');
 }
 
@@ -103,12 +110,18 @@ export function Passport({ visited, onClose, onPick }: { visited: string[]; onCl
           <button className="icon-btn" onClick={onClose} aria-label={t.close} autoFocus><Icon name="close" /></button>
         </div>
         <div className="pp-body">
-          <div className="pp-card" style={{ backgroundImage: `url(${BRANDAK.passport})` }}>
-            <img src={BRANDAK.logo} alt="" width={56} height={56} />
+          <div className="pp-card" style={{ backgroundImage: `linear-gradient(160deg, rgba(40,26,12,.88), rgba(7,18,38,.92)), url(${BRANDAK.pattern})` }}>
+            <img src={BRANDAK.appIcon} alt="" width={64} height={64} className="pp-icon" />
             <small>TIME MUSEUM · {t.passport}</small>
             <input className="pp-name" value={name} onChange={(e) => save(e.target.value)} placeholder={t.passportNamePh} aria-label={t.passportName} maxLength={28} />
             <div className="pp-progress"><span style={{ width: `${(count / EXHIBITS.length) * 100}%` }} /></div>
             <b className="pp-count" dir="ltr">{count} / {EXHIBITS.length}</b>
+            {count > 0 && (
+              <div className="pp-award">
+                <img src={count === EXHIBITS.length ? BRANDAK.trophy : BRANDAK.badgeFirst} alt="" width={110} height={110} />
+                <b>{count === EXHIBITS.length ? t.badgeAll : t.badgeFirst}</b>
+              </div>
+            )}
             <p className="pp-note">{count === EXHIBITS.length ? t.passportDone : count === 0 ? t.passportEmpty : t.passportSub}</p>
           </div>
           <div className="pp-stamps">

@@ -8,7 +8,8 @@ export function Onboarding({ onDone, touch }: { onDone: () => void; touch: boole
   const t = useT();
   const [i, setI] = useState(0);
   const steps = t.onboarding;
-  const imgs = touch ? BRANDAK.onboardingTouch : BRANDAK.onboarding;
+  const imgs = BRANDAK.onboarding;
+  void touch;
   const last = i === steps.length - 1;
   return (
     <div className="modal-backdrop onboarding-backdrop">

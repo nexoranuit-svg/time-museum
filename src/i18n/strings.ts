@@ -119,6 +119,12 @@ const en = {
   passportDone: 'Journey complete — you have seen every exhibit!',
   passportEmpty: 'No stamps yet. Inspect an exhibit to collect your first one.',
   scanToOpen: 'Scan to open this exhibit',
+  notFoundTitle: 'This exhibit does not exist',
+  notFoundText: 'The link you followed points to an object that is not in the collection. Browse the collection to find what you were looking for.',
+  offline: 'You are offline — the museum keeps working, but links and fonts may not load.',
+  badgeFirst: 'First stamp collected!',
+  badgeAll: 'Every exhibit seen — congratulations!',
+  brandakGallery: 'Brandak designs in this app',
 };
 
 type Strings = typeof en;
@@ -242,6 +248,12 @@ const fr: Strings = {
   passportDone: 'Voyage terminé — vous avez vu toutes les œuvres !',
   passportEmpty: 'Aucun tampon pour l’instant. Examinez une œuvre pour obtenir le premier.',
   scanToOpen: 'Scannez pour ouvrir cette œuvre',
+  notFoundTitle: "Cette œuvre n'existe pas",
+  notFoundText: "Le lien suivi mène à un objet absent de la collection. Parcourez la collection pour retrouver ce que vous cherchiez.",
+  offline: 'Vous êtes hors ligne — le musée fonctionne, mais les liens et polices peuvent ne pas se charger.',
+  badgeFirst: 'Premier tampon obtenu !',
+  badgeAll: 'Toutes les œuvres vues — bravo !',
+  brandakGallery: 'Les designs Brandak dans cette appli',
 };
 
 const ar: Strings = {
@@ -363,6 +375,12 @@ const ar: Strings = {
   passportDone: 'اكتملت الرحلة — شاهدت كل القطع!',
   passportEmpty: 'لا أختام بعد. عاين قطعة لتحصل على ختمك الأول.',
   scanToOpen: 'امسح الرمز لفتح هذه القطعة',
+  notFoundTitle: 'هذه القطعة غير موجودة',
+  notFoundText: 'الرابط الذي تتبعته يشير إلى قطعة ليست في المجموعة. تصفّح المجموعة لتجد ما تبحث عنه.',
+  offline: 'أنت غير متصل — المتحف يعمل، لكن قد لا تُحمَّل الروابط والخطوط.',
+  badgeFirst: 'حصلت على ختمك الأول!',
+  badgeAll: 'شاهدت كل القطع — تهانينا!',
+  brandakGallery: 'تصاميم Brandak في هذا التطبيق',
 };
 
 export const STRINGS: Record<Lang, Strings> = { en, fr, ar };

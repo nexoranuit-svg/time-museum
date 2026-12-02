@@ -6,7 +6,6 @@ import { Icon } from './Icon';
 import { renderShareCard } from './shareCard';
 import { BRANDAK } from '../brandak';
 
-const BASE = import.meta.env.BASE_URL;
 
 function Modal({ title, icon, onClose, children, className = '' }: { title: string; icon: string; onClose?: () => void; children: React.ReactNode; className?: string }) {
   const t = useT();
@@ -147,7 +146,7 @@ export function ShareModal({ id, snapshot, onClose }: { id: string; snapshot: ()
 
   useEffect(() => {
     let alive = true;
-    const snap = snapshot() ?? `${BASE}brandak/welcome.svg`;
+    const snap = snapshot() ?? BRANDAK.welcome;
     renderShareCard(ex, lang, snap, url).then((d) => alive && setImg(d));
     return () => { alive = false; };
     // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -198,8 +197,22 @@ export function ShareModal({ id, snapshot, onClose }: { id: string; snapshot: ()
             <Icon name="link" size={18} /> {t.copyLink}
           </button>
           <code className="share-url" dir="ltr">{url}</code>
-          {toast && <div className="toast" role="status">{t.copied}</div>}
+          {toast && <div className="toast" role="status"><img src={BRANDAK.sent} alt="" width={28} height={28} /> {t.copied}</div>}
         </div>
+      </div>
+    </Modal>
+  );
+}
+
+/* ───────────── 404: unknown exhibit link ───────────── */
+export function NotFound({ onClose, onCatalogue }: { onClose: () => void; onCatalogue: () => void }) {
+  const t = useT();
+  return (
+    <Modal title={t.notFoundTitle} icon="search" onClose={onClose} className="notfound">
+      <div className="nf-body">
+        <img src={BRANDAK.notFound} alt="" width={260} height={260} />
+        <p>{t.notFoundText}</p>
+        <button className="btn accent big" onClick={onCatalogue}><Icon name="catalogue" size={18} /> {t.catalogue}</button>
       </div>
     </Modal>
   );

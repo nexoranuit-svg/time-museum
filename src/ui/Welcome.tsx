@@ -1,6 +1,7 @@
 import type { Lang } from '../content/types';
 import { LANGS, STRINGS } from '../i18n/strings';
 import { Icon } from './Icon';
+import { BRANDAK } from '../brandak';
 
 const BASE = import.meta.env.BASE_URL;
 
@@ -36,7 +37,7 @@ export function Welcome(props: {
         <LangSwitch lang={props.lang} setLang={props.setLang} />
       </div>
       <div className="welcome-body">
-        <img src={`${BASE}brandak/logo.svg`} alt="" className="welcome-logo" width={96} height={96} />
+        <img src={BRANDAK.appIcon} alt="" className="welcome-logo" width={96} height={96} />
         <h1 id="welcome-title" className="welcome-title">TIME MUSEUM</h1>
         <p className="welcome-sub">{t.subtitle}</p>
         <p className="welcome-lead">{t.welcomeLead}</p>
@@ -47,7 +48,9 @@ export function Welcome(props: {
           <span className="era-line future" />
           <span className="era future"><Icon name="future" size={18} />{t.future}</span>
         </div>
-        {props.noWebgl && <p className="welcome-warn">{t.noWebgl}</p>}
+        {props.noWebgl && (
+          <div className="welcome-warn"><img src={BRANDAK.error} alt="" width={120} height={120} /><p>{t.noWebgl}</p></div>
+        )}
         <button className="btn-enter" onClick={props.onEnter} disabled={!props.ready}>
           {props.ready ? (
             <>
