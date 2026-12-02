@@ -341,6 +341,8 @@ export interface LabelOpts {
   align?: 'center' | 'start';
   pad?: number;
   valign?: 'center' | 'top';
+  /** px reserved on the end side (e.g. for a QR code) */
+  reserve?: number;
 }
 
 export function drawLabel(c: HTMLCanvasElement, o: LabelOpts) {
@@ -356,7 +358,7 @@ export function drawLabel(c: HTMLCanvasElement, o: LabelOpts) {
   // measure
   const blocks = o.lines.map((l) => {
     g.font = `${l.weight ?? 600} ${l.size}px ${l.font ?? FONT_SANS}`;
-    let ls = wrap(g, l.text, o.w - pad * 2);
+    let ls = wrap(g, l.text, o.w - pad * 2 - (o.reserve ?? 0));
     if (l.maxLines && ls.length > l.maxLines) ls = ls.slice(0, l.maxLines);
     return { l, ls };
   });

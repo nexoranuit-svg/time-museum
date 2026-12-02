@@ -101,6 +101,24 @@ const en = {
   aboutBrandakText: 'This project was created for the Brandak challenge. The Brandak design kit is used throughout the visit: welcome screen, icon set, illustrations, help screens, share cards and link-preview image.',
   aboutBack: 'Back to the museum',
   of: 'of',
+  noResultsHint: 'Try another word, a year or an inventor’s name.',
+  clearSearch: 'Clear search',
+  skip: 'Skip',
+  start: 'Start the visit',
+  step: 'Step',
+  onboarding: [
+    { title: 'Welcome to TIME MUSEUM', text: 'Two museums, one journey: the great inventions of the past, and the innovations that could shape our future.' },
+    { title: 'Walk freely', text: 'Drag to look around. Walk with the keyboard (W A S D / arrows) or the on-screen joystick on a phone.' },
+    { title: 'Inspect the exhibits', text: 'Click or tap any object to open its card: date, people, why it matters and sources. Drag to rotate it.' },
+    { title: 'Cross the Time Portal', text: 'At the end of the gallery, open the Portal and travel through time to the Museum of the Future — and back.' },
+  ],
+  passport: 'Visitor passport',
+  passportSub: 'Collect a stamp for every exhibit you inspect.',
+  passportName: 'Your name',
+  passportNamePh: 'Visitor',
+  passportDone: 'Journey complete — you have seen every exhibit!',
+  passportEmpty: 'No stamps yet. Inspect an exhibit to collect your first one.',
+  scanToOpen: 'Scan to open this exhibit',
 };
 
 type Strings = typeof en;
@@ -206,6 +224,24 @@ const fr: Strings = {
   aboutBrandakText: "Ce projet a été créé pour le défi Brandak. Le kit graphique Brandak est utilisé tout au long de la visite : écran d'accueil, jeu d'icônes, illustrations, écrans d'aide, cartes de partage et image d'aperçu des liens.",
   aboutBack: 'Retour au musée',
   of: 'sur',
+  noResultsHint: 'Essayez un autre mot, une année ou le nom d’un inventeur.',
+  clearSearch: 'Effacer la recherche',
+  skip: 'Passer',
+  start: 'Commencer la visite',
+  step: 'Étape',
+  onboarding: [
+    { title: 'Bienvenue au TIME MUSEUM', text: 'Deux musées, un seul voyage : les grandes inventions du passé, et les innovations qui pourraient façonner notre avenir.' },
+    { title: 'Déplacez-vous librement', text: 'Glissez pour regarder autour de vous. Marchez au clavier (Z Q S D / flèches) ou avec le joystick à l’écran sur téléphone.' },
+    { title: 'Examinez les œuvres', text: 'Cliquez ou touchez un objet pour ouvrir sa fiche : date, personnes, importance et sources. Glissez pour le faire tourner.' },
+    { title: 'Franchissez la Porte du Temps', text: 'Au bout de la galerie, ouvrez la Porte et voyagez dans le temps jusqu’au Musée du Futur — et retour.' },
+  ],
+  passport: 'Passeport du visiteur',
+  passportSub: 'Récoltez un tampon pour chaque œuvre examinée.',
+  passportName: 'Votre nom',
+  passportNamePh: 'Visiteur',
+  passportDone: 'Voyage terminé — vous avez vu toutes les œuvres !',
+  passportEmpty: 'Aucun tampon pour l’instant. Examinez une œuvre pour obtenir le premier.',
+  scanToOpen: 'Scannez pour ouvrir cette œuvre',
 };
 
 const ar: Strings = {
@@ -309,6 +345,24 @@ const ar: Strings = {
   aboutBrandakText: 'أُنجز هذا المشروع ضمن تحدي براندك، وتُستخدم حزمة تصاميم براندك طوال الزيارة: شاشة الترحيب ومجموعة الأيقونات والرسوم التوضيحية وشاشات المساعدة وبطاقات المشاركة وصورة معاينة الروابط.',
   aboutBack: 'العودة إلى المتحف',
   of: 'من',
+  noResultsHint: 'جرّب كلمة أخرى أو سنة أو اسم مخترع.',
+  clearSearch: 'مسح البحث',
+  skip: 'تخطٍّ',
+  start: 'ابدأ الزيارة',
+  step: 'الخطوة',
+  onboarding: [
+    { title: 'مرحباً بك في TIME MUSEUM', text: 'متحفان ورحلة واحدة: أعظم اختراعات الماضي، والابتكارات التي قد تصنع مستقبلنا.' },
+    { title: 'تجوّل بحرية', text: 'اسحب للنظر حولك، وامشِ بلوحة المفاتيح (W A S D أو الأسهم) أو بعصا التحكم على الهاتف.' },
+    { title: 'عاين القطع المعروضة', text: 'انقر أو المس أي قطعة لفتح بطاقتها: التاريخ والأشخاص وأهميتها ومصادرها. واسحب لتدويرها.' },
+    { title: 'اعبر البوابة الزمنية', text: 'في نهاية الرواق افتح البوابة وسافر عبر الزمن إلى متحف المستقبل، ثم عُد متى شئت.' },
+  ],
+  passport: 'جواز الزائر',
+  passportSub: 'اجمع ختماً لكل قطعة تعاينها.',
+  passportName: 'اسمك',
+  passportNamePh: 'زائر',
+  passportDone: 'اكتملت الرحلة — شاهدت كل القطع!',
+  passportEmpty: 'لا أختام بعد. عاين قطعة لتحصل على ختمك الأول.',
+  scanToOpen: 'امسح الرمز لفتح هذه القطعة',
 };
 
 export const STRINGS: Record<Lang, Strings> = { en, fr, ar };

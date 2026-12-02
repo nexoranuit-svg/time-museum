@@ -4,6 +4,7 @@ import type { WorldId } from '../content/types';
 import { useLang, useT } from '../i18n/useT';
 import { Icon } from './Icon';
 import { renderShareCard } from './shareCard';
+import { BRANDAK } from '../brandak';
 
 const BASE = import.meta.env.BASE_URL;
 
@@ -92,7 +93,14 @@ export function Catalogue(p: {
             );
           }),
         )}
-        {!results.length && <p className="empty">{t.noResults}</p>}
+        {!results.length && (
+          <div className="empty">
+            <img src={BRANDAK.empty} alt="" width={320} height={180} />
+            <b>{t.noResults}</b>
+            <p>{t.noResultsHint}</p>
+            <button className="btn ghost" onClick={() => { setQ(''); setFilter('all'); }}><Icon name="close" size={16} /> {t.clearSearch}</button>
+          </div>
+        )}
         {p.standalone && (
           <button className="link-btn" onClick={p.onAbout}><Icon name="about" size={16} /> {t.about}</button>
         )}
@@ -105,9 +113,9 @@ export function Catalogue(p: {
 export function HelpModal({ onClose, touch }: { onClose: () => void; touch: boolean }) {
   const t = useT();
   const cards = [
-    { key: 'd', title: t.helpDesktop, items: t.helpDesktopItems, img: 'help-desktop.svg', icon: 'keyboard' },
-    { key: 'm', title: t.helpMobile, items: t.helpMobileItems, img: 'help-mobile.svg', icon: 'touch' },
-    { key: 'p', title: t.helpPortal, items: t.helpPortalItems, img: 'help-portal.svg', icon: 'portal' },
+    { key: 'd', title: t.helpDesktop, items: t.helpDesktopItems, img: BRANDAK.help.desktop, icon: 'keyboard' },
+    { key: 'm', title: t.helpMobile, items: t.helpMobileItems, img: BRANDAK.help.mobile, icon: 'touch' },
+    { key: 'p', title: t.helpPortal, items: t.helpPortalItems, img: BRANDAK.help.portal, icon: 'portal' },
   ];
   if (touch) cards.unshift(cards.splice(1, 1)[0]);
   return (
@@ -115,7 +123,7 @@ export function HelpModal({ onClose, touch }: { onClose: () => void; touch: bool
       <div className="help-grid">
         {cards.map((c) => (
           <section key={c.key} className="help-card">
-            <img src={`${BASE}brandak/illustrations/${c.img}`} alt="" width={320} height={180} loading="lazy" />
+            <img src={c.img} alt="" width={320} height={180} loading="lazy" />
             <h3><Icon name={c.icon} size={18} /> {c.title}</h3>
             <ul>{c.items.map((i) => <li key={i}>{i}</li>)}</ul>
           </section>

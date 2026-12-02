@@ -121,7 +121,7 @@ export function TopBar(p: {
   );
 }
 
-export function HallChip({ world, hall, visited, total, onPortal }: { world: WorldId; hall: string | null; visited: number; total: number; onPortal: () => void }) {
+export function HallChip({ world, hall, visited, total, onPortal, onPassport }: { world: WorldId; hall: string | null; visited: number; total: number; onPortal: () => void; onPassport: () => void }) {
   const t = useT();
   const lang = useLang();
   const h = hall && hall !== 'portal' ? hallById(hall) : null;
@@ -133,10 +133,10 @@ export function HallChip({ world, hall, visited, total, onPortal }: { world: Wor
       <div className="hall-text">
         <small>{world === 'past' ? t.pastLong : t.futureLong}</small>
         <b>{h ? h.name[lang] : hall === 'portal' ? (world === 'past' ? t.portalOpen : t.portalReturn) : t.brand}</b>
-        <span className="visited">
+        <button className="visited" onClick={onPassport} title={t.passport}>
           <span className="vbar"><span style={{ width: `${(visited / total) * 100}%` }} /></span>
-          {t.visited} {visited} {t.of} {total}
-        </span>
+          {t.visited} {visited} {t.of} {total} · <u>{t.passport}</u>
+        </button>
       </div>
       {hall !== 'portal' && (
         <button className="chip-portal" onClick={onPortal} title={world === 'past' ? t.goPortal : t.portalReturn}>

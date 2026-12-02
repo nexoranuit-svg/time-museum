@@ -4,6 +4,7 @@ import { exhibitsOf, hallsOf, hallById } from '../content';
 import { STRINGS } from '../i18n/strings';
 import { M, at, box, cyl, tor, futureFloorTex, windowsTex, labelMesh, fit, glow, additive, FONTS, radialTex, rr } from './kit';
 import { FUTURE_MODELS } from './models/future';
+import { drawQR, exhibitUrl } from '../qr';
 import type { ExhibitSlot, PortalControl, World } from './world';
 import { vortexMaterial, floatingDust } from './world';
 
@@ -204,7 +205,11 @@ export function buildFuture(): World {
           g.strokeRect(6, 6, w - 12, h - 12);
           g.fillStyle = 'rgba(242,196,106,0.95)';
           g.fillRect(6, 6, 120, 8);
+          const q = 150;
+          drawQR(g, exhibitUrl('future', id), l === 'ar' ? 30 : w - q - 30, (h - q) / 2, q, '#04121f', '#bfefff');
         },
+        align: 'start',
+        reserve: 180,
         lines: [
           { text: `${hallById(ex.hall).name[l].toUpperCase()}  ·  ${ex.year}`, size: 26, color: '#9fe8ff', font: FONTS.tech, weight: 600, gap: 10, letterSpacing: 2 },
           { text: ex.title[l], size: 46, color: '#ffffff', font: FONTS.tech, weight: 700, maxLines: 2, gap: 10 },

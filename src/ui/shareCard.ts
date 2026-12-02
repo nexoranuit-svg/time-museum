@@ -1,8 +1,9 @@
 import type { Exhibit, Lang } from '../content/types';
 import { hallById } from '../content';
 import { STRINGS } from '../i18n/strings';
+import { drawQR } from '../qr';
+import { BRANDAK } from '../brandak';
 
-const BASE = import.meta.env.BASE_URL;
 
 function loadImage(src: string) {
   return new Promise<HTMLImageElement>((res, rej) => {
@@ -83,11 +84,11 @@ export async function renderShareCard(ex: Exhibit, lang: Lang, snapshot: string 
 
   // Brandak frame + emblem
   try {
-    const frame = await loadImage(`${BASE}brandak/share-frame.svg`);
+    const frame = await loadImage(BRANDAK.shareFrame);
     g.drawImage(frame, 0, 0, W, H);
   } catch { /* optional */ }
   try {
-    const logo = await loadImage(`${BASE}brandak/logo.svg`);
+    const logo = await loadImage(BRANDAK.logo);
     g.drawImage(logo, rtl ? W - 70 - 84 : 70, 62, 84, 84);
   } catch { /* optional */ }
 
@@ -126,7 +127,7 @@ export async function renderShareCard(ex: Exhibit, lang: Lang, snapshot: string 
   g.font = `700 30px ${future ? '"Exo 2"' : '"Cinzel"'}, serif`;
   g.fillStyle = accent;
   const meta = `${ex.year}  ·  ${hallById(ex.hall).name[lang]}`;
-  g.fillText(meta, x, 940);
+  g.fillText(meta, x, 940, W - 140 - 150);
 
   // title
   g.fillStyle = '#ffffff';
@@ -139,6 +140,9 @@ export async function renderShareCard(ex: Exhibit, lang: Lang, snapshot: string 
   g.fillStyle = '#d9d2c4';
   g.font = `400 30px ${rtl ? '"Noto Naskh Arabic"' : '"Inter"'}, sans-serif`;
   wrap(g, ex.impact[lang], W - 140, 3).forEach((l, i) => g.fillText(l, x, y + i * 42));
+
+  // QR code to open the exhibit
+  drawQR(g, url, rtl ? 70 : W - 70 - 120, 840, 120, '#1c1208', future ? '#bfefff' : '#f3e7cf');
 
   // footer
   g.fillStyle = accent;

@@ -7,6 +7,7 @@ import {
   circuitTex, FONTS, marbleTex,
 } from './kit';
 import { PAST_MODELS } from './models/past';
+import { drawQR, exhibitUrl } from '../qr';
 import type { ExhibitSlot, PortalControl, World } from './world';
 import { vortexMaterial, floatingDust } from './world';
 
@@ -331,12 +332,16 @@ export function buildPast(): World {
       plac.draw({
         rtl: l === 'ar',
         pad: 26,
+        align: 'start',
+        reserve: 150,
         bg: (g, w, h) => {
           g.fillStyle = '#f1e7d2';
           g.fillRect(0, 0, w, h);
           g.strokeStyle = '#a07c3c';
           g.lineWidth = 6;
           g.strokeRect(8, 8, w - 16, h - 16);
+          const q = 130;
+          drawQR(g, exhibitUrl('past', ex.id), l === 'ar' ? 22 : w - q - 22, h - q - 22, q, '#2a1a10', '#f1e7d2');
         },
         lines: [
           { text: ex.year, size: 34, color: '#8a5a24', font: FONTS.serif, weight: 700, gap: 6 },

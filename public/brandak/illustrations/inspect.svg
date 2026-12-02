@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 180">
+  <title>Brandak help — inspect an exhibit</title>
+  <rect width="320" height="180" rx="14" fill="#1a120b"/>
+  <rect x="40" y="118" width="86" height="40" fill="#3a2716" stroke="#d6a64f" stroke-width="2"/>
+  <rect x="34" y="112" width="98" height="8" fill="#d6a64f"/>
+  <g fill="none" stroke="#f3d48c" stroke-width="2.4"><circle cx="83" cy="84" r="24"/><path d="M83 60v48M59 84h48"/><ellipse cx="83" cy="84" rx="34" ry="12" stroke="#58c8ff"/></g>
+  <path d="M120 70c14-10 28-10 40 0" fill="none" stroke="#9fe8ff" stroke-width="2" stroke-dasharray="4 4"/>
+  <rect x="172" y="30" width="118" height="128" rx="12" fill="#2a1d12" stroke="#d6a64f" stroke-width="2"/>
+  <rect x="186" y="46" width="48" height="10" rx="5" fill="#d6a64f"/>
+  <rect x="186" y="66" width="88" height="14" rx="3" fill="#f3d48c"/>
+  <g fill="#7a6a54"><rect x="186" y="92" width="90" height="5" rx="2"/><rect x="186" y="104" width="80" height="5" rx="2"/><rect x="186" y="116" width="86" height="5" rx="2"/></g>
+  <rect x="186" y="132" width="40" height="14" rx="7" fill="#58c8ff" opacity=".8"/>
+</svg>

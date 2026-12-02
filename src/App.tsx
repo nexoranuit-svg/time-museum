@@ -9,8 +9,10 @@ import { TopBar, HallChip, Prompt, Joystick, TunnelHud } from './ui/Hud';
 import { InfoCard } from './ui/InfoCard';
 import { Catalogue, HelpModal, ShareModal } from './ui/Modals';
 import { About } from './ui/About';
+import { Onboarding } from './ui/Onboarding';
+import { Passport } from './ui/Passport';
 
-type Overlay = null | 'about' | 'help' | 'catalogue';
+type Overlay = null | 'about' | 'help' | 'catalogue' | 'onboarding' | 'passport';
 
 const store = {
   get<T>(k: string, d: T): T {
@@ -171,7 +173,7 @@ export default function App() {
     setEntered(true);
     const dl = deepLink.current;
     if ('about' in dl) setOverlay('about');
-    else if (!store.get('helpSeen', false)) setOverlay('help');
+    else if (!store.get('helpSeen', false)) setOverlay('onboarding');
     if (e && 'world' in dl && dl.world) {
       if (dl.world !== 'past') await e.teleport(dl.world);
       if ('id' in dl && dl.id) setTimeout(() => openExhibit(dl.id!), 400);
@@ -191,7 +193,7 @@ export default function App() {
   });
 
   const closeOverlay = () => {
-    if (overlay === 'help') store.set('helpSeen', true);
+    if (overlay === 'help' || overlay === 'onboarding') store.set('helpSeen', true);
     if (overlay === 'about') history.replaceState(null, '', `#/${world === 'tunnel' ? 'past' : world}`);
     setOverlay(null);
   };
@@ -244,7 +246,7 @@ export default function App() {
               onAbout={() => { setOverlay('about'); history.replaceState(null, '', '#/about'); }}
             />
             {world !== 'tunnel' && (
-              <HallChip world={world} hall={hall} visited={visitedCount} total={EXHIBITS.length} onPortal={() => engineRef.current?.activatePortal()} />
+              <HallChip world={world} hall={hall} visited={visitedCount} total={EXHIBITS.length} onPortal={() => engineRef.current?.activatePortal()} onPassport={() => setOverlay('passport')} />
             )}
             {world !== 'tunnel' && !selected && !overlay && (
               <Prompt
@@ -307,6 +309,8 @@ export default function App() {
           </div>
         )}
         {overlay === 'help' && <HelpModal onClose={closeOverlay} touch={isTouch} />}
+        {overlay === 'onboarding' && <Onboarding onDone={closeOverlay} touch={isTouch} />}
+        {overlay === 'passport' && <Passport visited={visited} onClose={closeOverlay} onPick={(id) => (noWebgl ? (setOverlay(null), setSelected(id)) : openExhibit(id))} />}
         {overlay === 'about' && <About onClose={noWebgl ? () => setOverlay('catalogue') : closeOverlay} />}
         {shareId && (
           <ShareModal
