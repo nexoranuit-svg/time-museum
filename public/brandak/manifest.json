@@ -4,7 +4,7 @@
   "assets": [
     { "file": "welcome.svg", "size": "1600×900", "usedIn": ["Welcome screen background", "About page", "Share-card fallback image", "OG image source"] },
     { "file": "logo.svg", "size": "64×64", "usedIn": ["Welcome screen", "Top bar", "Share cards", "About page", "Favicon (/favicon.svg)"] },
-    { "file": "icons.svg", "size": "sprite, 24×24 symbols", "usedIn": ["All interface icons (36 symbols: navigation, halls, controls, sharing)"] },
+    { "file": "icons.svg", "size": "sprite, 24×24 symbols", "usedIn": ["All interface icons (35 symbols: navigation, halls, controls, sharing)"] },
     { "file": "illustrations/help-desktop.svg", "size": "320×180", "usedIn": ["Help screen — computer controls"] },
     { "file": "illustrations/help-mobile.svg", "size": "320×180", "usedIn": ["Help screen — touch controls"] },
     { "file": "illustrations/help-portal.svg", "size": "320×180", "usedIn": ["Help screen — Time Portal"] },

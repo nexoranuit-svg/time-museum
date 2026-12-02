@@ -21,7 +21,7 @@ Everything (architecture, 25 exhibits, lighting, the portal and the time tunnel)
 
 ## Brandak assets
 
-All visual assets live in [`public/brandak/`](public/brandak) and are listed in [`manifest.json`](public/brandak/manifest.json): welcome illustration, emblem/favicon, 36-icon sprite, help-screen illustrations, share-card frame and the OG image.
+All visual assets live in [`public/brandak/`](public/brandak) and are listed in [`manifest.json`](public/brandak/manifest.json): welcome illustration, emblem/favicon, 35-icon sprite, help-screen illustrations, share-card frame and the OG image.
 **To use the official Brandak pack, replace each file with the official file of the same name.** No code change is needed.
 `brandak-src/og-image.html` is the source used to render `og-image.png`.
 

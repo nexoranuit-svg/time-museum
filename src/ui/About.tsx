@@ -7,7 +7,7 @@ const BASE = import.meta.env.BASE_URL;
 
 const BRANDAK_ASSETS = [
   { icon: 'portal', file: 'welcome.svg', en: 'Welcome screen', fr: "Écran d'accueil", ar: 'شاشة الترحيب' },
-  { icon: 'catalogue', file: 'icons.svg', en: 'Icon set (36 icons)', fr: "Jeu d'icônes (36)", ar: 'مجموعة الأيقونات (36)' },
+  { icon: 'catalogue', file: 'icons.svg', en: 'Icon set (35 icons)', fr: "Jeu d'icônes (35)", ar: 'مجموعة الأيقونات (35)' },
   { icon: 'help', file: 'illustrations/', en: 'Help-screen illustrations', fr: "Illustrations d'aide", ar: 'رسوم شاشات المساعدة' },
   { icon: 'share', file: 'share-frame.svg', en: 'Share cards', fr: 'Cartes de partage', ar: 'بطاقات المشاركة' },
   { icon: 'link', file: 'og-image.png', en: 'Link-preview image', fr: "Image d'aperçu des liens", ar: 'صورة معاينة الروابط' },
