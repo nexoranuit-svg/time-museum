@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 180">
+  <title>Brandak help — touch controls</title>
+  <rect width="320" height="180" rx="14" fill="#1a120b"/>
+  <rect x="100" y="14" width="120" height="152" rx="16" fill="#0d1a2e" stroke="#d6a64f" stroke-width="2"/>
+  <circle cx="132" cy="134" r="20" fill="none" stroke="#58c8ff" stroke-width="2"/><circle cx="137" cy="129" r="8" fill="#58c8ff" opacity=".8"/>
+  <path d="M168 80h34M190 72l12 8-12 8M166 72l-12 8 12 8" fill="none" stroke="#9fe8ff" stroke-width="2.4" stroke-linecap="round" transform="translate(-10 0)"/>
+  <circle cx="175" cy="58" r="9" fill="#f3d48c" opacity=".85"/>
+  <circle cx="175" cy="58" r="16" fill="none" stroke="#f3d48c" stroke-opacity=".5"/>
+  <path d="M40 60c10-14 24-14 34 0M246 60c10-14 24-14 34 0" fill="none" stroke="#d6a64f" stroke-width="2" opacity=".6"/>
+</svg>

@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 1350" width="1080" height="1350">
+  <title>Brandak share-card frame</title>
+  <g fill="none">
+    <rect x="28" y="28" width="1024" height="1294" rx="28" stroke="#d6a64f" stroke-width="4"/>
+    <rect x="46" y="46" width="988" height="1258" rx="20" stroke="#d6a64f" stroke-opacity=".35" stroke-width="2"/>
+    <path d="M28 120V56a28 28 0 0 1 28-28h64M960 28h64a28 28 0 0 1 28 28v64M1052 1230v64a28 28 0 0 1-28 28h-64M120 1322H56a28 28 0 0 1-28-28v-64" stroke="#58c8ff" stroke-width="6"/>
+  </g>
+</svg>

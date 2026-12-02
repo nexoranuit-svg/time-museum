@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 180">
+  <title>Brandak help — desktop controls</title>
+  <rect width="320" height="180" rx="14" fill="#1a120b"/>
+  <g font-family="Inter,system-ui,sans-serif" font-size="15" font-weight="700" text-anchor="middle" fill="#f3d48c">
+    <g stroke="#d6a64f" stroke-width="2" fill="#2a1d12">
+      <rect x="70" y="40" width="40" height="40" rx="7"/><rect x="25" y="88" width="40" height="40" rx="7"/><rect x="70" y="88" width="40" height="40" rx="7"/><rect x="115" y="88" width="40" height="40" rx="7"/>
+    </g>
+    <text x="90" y="66">W</text><text x="45" y="114">A</text><text x="90" y="114">S</text><text x="135" y="114">D</text>
+    <g stroke="#58c8ff" stroke-width="2" fill="#0d1a2e"><rect x="216" y="34" width="62" height="100" rx="31"/></g>
+    <path d="M247 40v28" stroke="#58c8ff" stroke-width="2"/>
+    <path d="M196 84h-16m118 0h16M190 76l-10 8 10 8M304 76l10 8-10 8" fill="none" stroke="#9fe8ff" stroke-width="2.4" stroke-linecap="round"/>
+    <rect x="70" y="140" width="40" height="28" rx="6" fill="#2a1d12" stroke="#d6a64f" stroke-width="2"/><text x="90" y="160">E</text>
+  </g>
+</svg>

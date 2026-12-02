@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 180">
+  <title>Brandak help — the Time Portal</title>
+  <defs><radialGradient id="g" cx=".5" cy=".55" r=".55"><stop offset="0" stop-color="#fff"/><stop offset=".4" stop-color="#9fe8ff"/><stop offset="1" stop-color="#2a6bff" stop-opacity="0"/></radialGradient></defs>
+  <rect width="320" height="180" rx="14" fill="#0b0a12"/>
+  <circle cx="160" cy="96" r="80" fill="url(#g)" opacity=".5"/>
+  <path d="M112 164V84a48 48 0 0 1 96 0v80" fill="none" stroke="#d6a64f" stroke-width="6"/>
+  <path d="M160 36a48 48 0 0 1 48 48v80" fill="none" stroke="#58c8ff" stroke-width="6"/>
+  <path d="M124 164V88a36 36 0 0 1 72 0v76z" fill="url(#g)"/>
+  <path d="M124 164V88a36 36 0 0 1 18-31v107z" fill="#7a4e24"/><path d="M196 164V88a36 36 0 0 0-18-31v107z" fill="#7a4e24"/>
+  <g font-family="Inter,system-ui,sans-serif" font-size="13" font-weight="700" fill="#f3d48c" text-anchor="middle">
+    <text x="58" y="100">1440</text><text x="262" y="100" fill="#9fe8ff">2060</text>
+  </g>
+  <path d="M84 96h20M216 96h20M230 90l8 6-8 6" fill="none" stroke="#9fe8ff" stroke-width="2" stroke-linecap="round"/>
+</svg>
